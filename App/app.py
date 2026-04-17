@@ -5,7 +5,7 @@ app = Flask(__name__)
 
 # Load model and encoder
 model = joblib.load("App/model/fine_tune.pkl")
-le = joblib.load("../Data/label_encoder.pkl")
+le = joblib.load("Data/label_encoder.pkl")
 
 # Home route
 @app.route("/")
