@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Disease Prediction</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='main_css.css') }}">
+</head>
+<body>
+
+<div class="container">
+    <h1>🩺 Disease Prediction System</h1>
+
+    <form action="/predict" method="POST">
+        <div class="grid">
+
+            <label>Fever</label>
+            <select name="fever">
+                <option value="1" {% if form_data and form_data.fever == "1" %}selected{% endif %}>Yes</option>
+                <option value="0" {% if form_data and form_data.fever == "0" %}selected{% endif %}>No</option>
+            </select>
+
+            <label>Cough</label>
+            <select name="cough">
+                <option value="1" {% if form_data and form_data.cough == "1" %}selected{% endif %}>Yes</option>
+                <option value="0" {% if form_data and form_data.cough == "0" %}selected{% endif %}>No</option>
+            </select>
+
+            <label>Headache</label>
+            <select name="headache">
+                <option value="1" {% if form_data and form_data.headache == "1" %}selected{% endif %}>Yes</option>
+                <option value="0" {% if form_data and form_data.headache == "0" %}selected{% endif %}>No</option>
+            </select>
+
+            <label>Fatigue</label>
+            <select name="fatigue">
+                <option value="1" {% if form_data and form_data.fatigue == "1" %}selected{% endif %}>Yes</option>
+                <option value="0" {% if form_data and form_data.fatigue == "0" %}selected{% endif %}>No</option>
+            </select>
+
+            <label>Body Pain</label>
+            <select name="body_pain">
+                <option value="1" {% if form_data and form_data.body_pain == "1" %}selected{% endif %}>Yes</option>
+                <option value="0" {% if form_data and form_data.body_pain == "0" %}selected{% endif %}>No</option>
+            </select>
+
+            <label>Sore Throat</label>
+            <select name="sore_throat">
+                <option value="1" {% if form_data and form_data.sore_throat == "1" %}selected{% endif %}>Yes</option>
+                <option value="0" {% if form_data and form_data.sore_throat == "0" %}selected{% endif %}>No</option>
+            </select>
+
+            <label>Breathing Difficulty</label>
+            <select name="breathing_difficulty">
+                <option value="1" {% if form_data and form_data.breathing_difficulty == "1" %}selected{% endif %}>Yes</option>
+                <option value="0" {% if form_data and form_data.breathing_difficulty == "0" %}selected{% endif %}>No</option>
+            </select>
+
+            <label>Age</label>
+            <input type="number" name="age" value="{{ form_data.age if form_data else '' }}" required>
+
+        </div>
+
+        <button type="submit">🔍 Predict</button>
+    </form>
+
+    {% if prediction_text %}
+    <div class="result-card">
+        <h2>🧾 Prediction Result</h2>
+        <p><strong>Disease:</strong> {{ prediction_text }}</p>
+        <p><strong>Confidence:</strong> {{ confidence }}%</p>
+        <p><strong>Suggestion:</strong> {{ suggestion }}</p>
+    </div>
+    {% endif %}
+
+</div>
+
+</body>
+</html>
